@@ -3,77 +3,52 @@ Introduction to Programming, Practice #6
 
 ## Developer Tools
 
-* [CLion](https://www.jetbrains.com/clion/download)
+* [Visual Studio Code](https://code.visualstudio.com/download)
 * [Git SCM](https://git-scm.com/downloads)
 
-### Installing raylib in CLion using vcpkg
+## raylib
 
-Follow these steps to install the raylib library in your C++ project in CLion using the vcpkg package manager. The raylib C library enables you to create interactive, cross-platform, hardware-accelerated graphical applications using structured and procedural code.
+The graphics tasks use the raylib library. The raylib C library enables you to create interactive, cross-platform, hardware-accelerated graphical applications using structured and procedural code.
 
-If you are unable to install the raylib library and get the test program to display at least a window, please schedule an office hours session with your instructors to resolve any installation issues related to the software described in this requirements document. Do not delay such meetings; failure to prepare a development environment on time will be reflected in the academic evaluation for this lab.
+You don't need to install raylib separately. CMake downloads it (about 53 MB) and builds it automatically the first time the project is configured, so the first configuration needs an Internet connection and may take a few minutes.
 
-#### Step 0: OS-based Preparations
+If you are unable to build the project and get the test program to display at least a window, please schedule an office hours session with your instructors to resolve any installation issues related to the software described in this requirements document. Do not delay such meetings; failure to prepare a development environment on time will be reflected in the academic evaluation for this lab.
 
-* On Windows, install [Visual Studio Community](https://visualstudio.microsoft.com/vs/community), with the [Desktop development with C++](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-170) packages.
-* On macOS, first install [brew](https://brew.sh) through the `Terminal.app` on macOS, then with `brew` install the following libraries by running the `brew install xorg-server libxcursor libxinerama pkg-config glfw` command in the same terminal.
-* On GNU/Linux, first install `libx11-dev libxcursor-dev libxinerama-dev libxrandr-dev libgl1-mesa-dev libglu1-mesa-dev pkg-config` libraries with the package manager of your distribution. Note that the names of the packages may differ slightly depending on the package manager and its repositories used. Refer to the documentation of your GNU/Linux distribution for more information.
+### Step 0: OS-based Preparations
+
+* On Windows and macOS, no additional software is needed.
+* On GNU/Linux, first install the X11 and OpenGL development libraries. On Debian-based distributions, run `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev`. Note that the names of the packages may differ slightly depending on the package manager and its repositories used. Refer to the documentation of your GNU/Linux distribution for more information.
 
 Additional packages may be required, depending on the specific version of your operating system and its configuration. Follow any suggestions provided by the software and libraries during installation.
 
-#### Step 1: Accessing the Vcpkg Panel
+### Step 1: Configure the Project
 
-* In CLion, open the Vcpkg panel by clicking on the `View` menu, then clicking on the `Tool Windows` submenu, and finally selecting the `Vcpkg` item from the list.
+* Open the repository in VS Code and wait for CMake to finish configuring the project, which includes downloading and building raylib.
+* After the first configuration, open the Command Palette (`Ctrl+Shift+P` on Windows and GNU/Linux, `Cmd+Shift+P` on macOS) and run `Developer: Reload Window` so that IntelliSense can find `raylib.h`.
 
-#### Step 2: Install Vcpkg
+### Step 2: Link raylib to a Program
 
-* Install Vcpkg by clicking on the `+` button in the Vcpkg panel.
-* Leave the `Name` and `URL` fields to default values.
-* If on a lab machine, change the `Directory` field to `Z:\.vcpkg-clion\vcpkg`, otherwise leave it at the default value.
-* Check the option `Add vcpkg integration to existing CMake profiles`.
-* Check the option `Debug`.
-
-#### Step 3: Installing raylib
-
-* Find `raylib` in the Vcpkg panel by typing the name of the library in the search field.
-* Select `raylib` in the search result, and click on the `Install` button in the Vcpkg panel. If you see the `Remove from vcpkg.json` button instead of `Install`, you don't need to install the package, it was installed automatically. You can move on to the next step.
-
-#### Step 4: Integrate raylib Into the Project
-
-* Once the installation is complete, you need to integrate raylib into your project. On macOS, you must enable an address sanitization library since raylib is compiled with it on this platform. On GNU/Linux, a similar step is required, but the command differs to also include the undefined behavior sanitizer. To accomplish this, open your project's `CMakeLists.txt` file and, after the `set(CMAKE_CXX_STANDARD 20)` line, either uncomment or append the following lines:
+* To enable the library for a particular lab or homework executable, you have to configure the linker to attach the compiled library to your code. For that, after every `add_executable(<executable-name> <path-to-source-file>)` line of a task with graphics, add the following line:
 
     ```cmake
-    find_package(raylib CONFIG REQUIRED)
-    find_package(glfw3  CONFIG REQUIRED)
-    if(APPLE)
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address")
-    elseif(UNIX)
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -fsanitize=address -fsanitize=undefined")
-    endif()
+    target_link_libraries(<executable-name> PRIVATE raylib)
     ```
 
-#### Step 5: Link raylib to a Program
-
-* Finally, to enable the library for a particular lab or project executable, you have to configure the linker to attach the compiled library to your code. For that, after every `add_executable(<executable-name>, <path-to-source-file>)` line of a lab task with graphics, add the following line:
-
-    ```cmake
-    target_link_libraries(<executable-name> PRIVATE raylib glfw)
-    ```
-
-Don't forget to replace `<executable-name>` and `<path-to-source-file>` with the correct values.
+Don't forget to replace `<executable-name>` and `<path-to-source-file>` with the correct values. The starter `CMakeLists.txt` already does this for Problem #5.
 
 ---
 
 ## Important Notes
 
-The checkpoint will be graded based on your programs' output, the correctness of your repository structure, and the style of your code. You may be penalized and receive a lower grade if your program's output does not exactly match the expected output (wrong letters, extra spaces or newlines, or an incorrectly computed result). Please check your code and output before submitting your work to GitHub or Moodle. Ensure your program's output matches the specified output on this page. Print a `\n` newline after the final line of your program's output. Format real numbers precisely to the number of decimal places specified in the sample output.
+The checkpoint will be graded based on your programs' output, the correctness of your repository structure, and the style of your code. You may receive a lower grade if your program's output does not exactly match the expected output (incorrect characters, extra spaces or newlines, or an incorrectly computed result). Please check your code and output before submitting your work to GitHub or Moodle. Ensure your program's output matches the specified output on this page. End the final line of your own program's output with a newline (`\n`). For textbook examples assigned for retyping, preserve the book's printed output unless a course grading note explicitly specifies a difference. Format real numbers using the number of decimal places specified in the sample output.
 
-Ensure your code style is consistent: indent code properly, separate logical blocks with a blank line, and use variable names that follow a consistent naming style and concisely describe the data they store. The code style for all files must conform to the configuration in `.clang-format`. By default, `.clang-format` is set to the WebKit style; see the [WebKit Code Style Guidelines](https://webkit.org/code-style-guidelines) for details. If you prefer a different style, update `.clang-format` accordingly. Ensure that your source files adhere to the selected style. If you receive the error `The file is not formatted consistently with the '.clang-format' configuration.` from the grader, it means you failed to follow the selected style in the `.clang-format` file. Format your source code manually or use CLion's autoformatting tools. However, we recommend starting with manual formatting to build good programming habits.
+Ensure your code style is consistent: indent code properly, separate logical blocks with a blank line, and use variable names that follow a consistent naming style and concisely describe the data they store. The code style for all files must conform to the configuration in `.clang-format`. By default, `.clang-format` is set to the WebKit style; see the [WebKit Code Style Guidelines](https://webkit.org/code-style-guidelines) for details. If you prefer a different style, update `.clang-format` accordingly. Ensure that your source files adhere to the selected style. If you receive the error `The file is not formatted consistently with the '.clang-format' configuration.` from the grader, it means your code does not match the style specified in `.clang-format`. Format your source code manually or use VS Code's `Format Document` command (`Shift+Alt+F` on Windows, `Shift+Option+F` on macOS, `Ctrl+Shift+I` on GNU/Linux). However, we recommend starting with manual formatting to build good programming habits.
 
-Your files and directories must be named according to the requirements outlined at the bottom of this page. Moreover, your repository must not contain extraneous files or unrelated code, especially within the folder designated for lab tasks.
+Use the file and directory names shown in the Expected Repository Structure section, and keep your repository free of unrelated files and code. When a task requires a particular function, base your solution on that function, even if you know a better approach. Your programs must also run without memory errors or undefined behavior; any such error detected by the grader will cause the automated checks to fail.
 
-If you are instructed to use a particular function, you must base your solution on that function, even if a better solution exists without it.
+Graphics tasks are evaluated manually. Check that the grader produces screenshots showing the required graphical content. These artifacts are available from the GitHub Actions run for your instructor to review.
 
-Do not hesitate to contact your practice instructor if you have any questions.
+If anything in the requirements is unclear or you need help with a task, contact your practice instructor.
 
 ---
 
@@ -84,6 +59,10 @@ Complete the following programming exercises with your lab instructor or on your
 ### Problem #1: Swap Two Numbers
 
 Create a program that swaps two integer values provided by the user. Define a function `void swap(?)` that swaps the values of `a` and `b`. Determine the appropriate parameter list for this function. The function should not return or print any values. It should be called from the `main` function. The `main` function should display the values of `a` and `b` both before and after the swap.
+
+#### Course Grading Notes
+
+Call your function from `main` as `::swap(...)` so the call explicitly names your global function.
 
 #### Sample Input and Output
 
@@ -99,10 +78,10 @@ After swapping: a = 3; b = 2;
 
 Develop a program that calculates the number of days in a specific month for a given year. To structure your code efficiently, implement two functions:
 
-- `int get_days_of_month(int year, int month)`: Determines the number of days in the specified month and year. Returns -1 if the month number is incorrect.
-- `bool is_leap(int year)`: Checks whether the given year is a leap year.
+* `int get_days_of_month(const int year, const int month)`: Determines the number of days in the specified month and year. Returns -1 if the month number is incorrect.
+* `bool is_leap(const int year)`: Checks whether the given year is a leap year.
 
-#### Sample Output
+#### Sample Input and Output
 
 ```
 Enter the year: 2000
@@ -132,11 +111,15 @@ Incorrect month number.
 
 ```
 
-## Problem #3: Greatest Common Divisor (Naive Algorithm)
+### Problem #3: Greatest Common Divisor (Naive Algorithm)
 
 Develop a program that accepts two arbitrary long integers and outputs their greatest common divisor (GCD). Incorporate the function `long long gcd(long long a, long long b)` within this program to calculate the GCD of `a` and `b`. The solution should be straightforward and avoid using the Euclidean algorithm. Note that slower performance with large numbers is acceptable.
 
-### Sample Input and Output
+#### Course Grading Notes
+
+Both inputs may be negative, positive, or zero, but are guaranteed to be between -9223372036854775807 and 9223372036854775807, inclusive. The minimum `long long` value (-9223372036854775808) is excluded because its positive magnitude cannot be returned as `long long`. For inputs other than `(0, 0)`, return a nonnegative GCD. For `(0, 0)`, print the message shown below. Call your function from `main` as `::gcd(...)`.
+
+#### Sample Input and Output
 
 ```
 a: 25
@@ -156,7 +139,11 @@ GCD(0, 0) is not defined.
 
 Develop an updated version of the previous program using the Euclidean algorithm to calculate the greatest common divisor (GCD) of two arbitrary long integers. Ensure the new program is optimized for speed and efficiency, even when processing large numbers within the range of the `long long` data type.
 
-### Sample Input and Output
+#### Course Grading Notes
+
+Use the same input range and output rules as Problem #3, excluding the minimum `long long` value. Keep the function signature `long long gcd(long long a, long long b)` and call it as `::gcd(...)`.
+
+#### Sample Input and Output
 
 ```
 a: 2000000000
@@ -176,14 +163,14 @@ GCD(0, 0) is not defined.
 
 Develop a graphics application that generates an image of a star similar to the one shown in the sample below. To draw the star, you must define and use a function:
 
-```cpp
+```c++
 void draw_star(
-         int rays,
-         float x, float y,
-         float inner_radius, float outer_radius,
-         float rotation_angle,
-         float thickness, Color color
-     )
+    int rays,
+    const float x, const float y,
+    const float inner_radius, const float outer_radius,
+    const float rotation_angle,
+    const float thickness,
+    const Color color)
 ```
 
 Try to determine the meaning of each parameter by examining the sample image and the parameter names.
@@ -198,7 +185,7 @@ The image should be resolution-independent, meaning it should look good at any w
 
 ## Homework
 
-Read Introduction to C++ Programming, 3rd Edition by Y. Daniel Liang, Chapter 6
+Read Chapter 6 of Introduction to C++ Programming, 3rd Edition, by Y. Daniel Liang.
 
 Create the following graphics applications using the `raylib` library.
 
@@ -218,15 +205,15 @@ The image should be resolution-independent, meaning it should look good at any w
 
 Develop a graphics application that generates an image of a spiral similar to the one shown in the sample below. To draw the spiral, you must define and use a function:
 
-```cpp
+```c++
 void draw_spiral(
-         int segments,
-         int cycles,
-         float x, float y,
-         float radius,
-         float rotation_angle,
-         float thickness, Color color
-     )
+    const int segments,
+    const int cycles,
+    const float x, const float y,
+    float radius,
+    const float rotation_angle,
+    const float thickness,
+    const Color color)
 ```
 
 Try to determine the meaning of each parameter by examining the sample image and the parameter names.
@@ -251,16 +238,15 @@ The image should resemble the one shown in the sample below. The image should be
 
 Develop a graphics application that generates an image of a sine wave similar to the one shown in the sample below. To draw the sine wave, you must define and use a function:
 
-```cpp
+```c++
 void draw_sine_wave(
-         int segments,
-         int cycles,
-         float start_x, float start_y,
-         float end_x, float end_y,
-         float amplitude,
-         float phase_offset,
-         float thickness, Color color
-     )
+    const int segments,
+    const int cycles,
+    const float start_x, const float start_y,
+    const float end_x, const float end_y, const float amplitude,
+    const float phase_offset,
+    const float thickness,
+    const Color color)
 ```
 
 Try to determine the meaning of each parameter by examining the sample image and the parameter names.
@@ -273,7 +259,7 @@ The image should be resolution-independent, meaning it should look good at any w
 
 ### Homework Problem #10: Sine Waves
 
-Develop a graphics application that generates an image of sine waves, similar to the one shown in the sample below. To draw the spirals, you must define and use a function `draw_sine_wave` from Problem #9.
+Develop a graphics application that generates an image of sine waves, similar to the one shown in the sample below. To draw the sine waves, you must define and use a function `draw_sine_wave` from Problem #9.
 
 The image should resemble the one shown in the sample below. The image should be resolution-independent, meaning it should look good at any window size. However, the window size should be set to 800x450 pixels.
 
@@ -285,10 +271,10 @@ The image should resemble the one shown in the sample below. The image should be
 
 ## Expected Repository Structure
 
-Upon completion of all assignments, your repository should look like this:
+Upon completion of all assignments, your repository should have the following solution files. This is an abbreviated view; keep the existing project configuration and grader files as well:
 
 ```
-. (.idea, .gitignore, .clang-format, CMakeLists.txt, Readme.md)
+. (.idea, .vscode, .gitignore, .clang-format, CMakeLists.txt, Readme.md)
 ├── problem01.cpp
 ├── problem02.cpp
 ├── problem03.cpp
@@ -301,7 +287,7 @@ Upon completion of all assignments, your repository should look like this:
 └── problem10.cpp
 ```
 
-If the files with assignments are named incorrectly, you will be penalized.
+If your solution files are named incorrectly, you will be penalized.
 
 ---
 

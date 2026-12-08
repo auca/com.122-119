@@ -3,28 +3,26 @@ Introduction to Programming, Practice #8
 
 ## Developer Tools
 
-* [CLion](https://www.jetbrains.com/clion/download)
+* [Visual Studio Code](https://code.visualstudio.com/download)
 * [Git SCM](https://git-scm.com/downloads)
 
 ---
 
 ## Important Notes
 
-The checkpoint will be graded based on your programs' output, the correctness of your repository structure, and the style of your code. You may be penalized and receive a lower grade if your program's output does not exactly match the expected output (wrong letters, extra spaces or newlines, or an incorrectly computed result). Please check your code and output before submitting your work to GitHub or Moodle. Ensure your program's output matches the specified output on this page. Print a `\n` newline after the final line of your program's output. Format real numbers precisely to the number of decimal places specified in the sample output.
+The checkpoint will be graded based on your programs' output, the correctness of your repository structure, and the style of your code. You may receive a lower grade if your program's output does not exactly match the expected output (incorrect characters, extra spaces or newlines, or an incorrectly computed result). Please check your code and output before submitting your work to GitHub or Moodle. Ensure your program's output matches the specified output on this page. End the final line of your own program's output with a newline (`\n`). For textbook examples assigned for retyping, keep the output exactly as the book's program prints it, even where the book's sample run differs, unless a course grading note explicitly specifies a difference. Format real numbers using the number of decimal places specified in the sample output.
 
-Ensure your code style is consistent: indent code properly, separate logical blocks with a blank line, and use variable names that follow a consistent naming style and concisely describe the data they store. The code style for all files must conform to the configuration in `.clang-format`. By default, `.clang-format` is set to the WebKit style; see the [WebKit Code Style Guidelines](https://webkit.org/code-style-guidelines) for details. If you prefer a different style, update `.clang-format` accordingly. Ensure that your source files adhere to the selected style. If you receive the error `The file is not formatted consistently with the '.clang-format' configuration.` from the grader, it means you failed to follow the selected style in the `.clang-format` file. Format your source code manually or use CLion's autoformatting tools. However, we recommend starting with manual formatting to build good programming habits.
+Ensure your code style is consistent: indent code properly, separate logical blocks with a blank line, and use variable names that follow a consistent naming style and concisely describe the data they store. The code style for all files must conform to the configuration in `.clang-format`. By default, `.clang-format` is set to the WebKit style; see the [WebKit Code Style Guidelines](https://webkit.org/code-style-guidelines) for details. If you prefer a different style, update `.clang-format` accordingly. Ensure that your source files adhere to the selected style. If you receive the error `The file is not formatted consistently with the '.clang-format' configuration.` from the grader, it means your code does not match the style specified in `.clang-format`. Format your source code manually or use VS Code's `Format Document` command (`Shift+Alt+F` on Windows, `Shift+Option+F` on macOS, `Ctrl+Shift+I` on GNU/Linux). However, we recommend starting with manual formatting to build good programming habits.
 
-Your files and directories must be named according to the requirements outlined at the bottom of this page. Moreover, your repository must not contain extraneous files or unrelated code, especially within the folder designated for lab tasks.
+Use the file and directory names shown in the Expected Repository Structure section, and keep your repository free of unrelated files and code. When a task requires a particular function, base your solution on that function, even if you know a better approach. Your programs must also run without memory errors or undefined behavior; any such error detected by the grader will cause the automated checks to fail.
 
-If you are instructed to use a particular function, you must base your solution on that function, even if a better solution exists without it.
-
-Do not hesitate to contact your practice instructor if you have any questions.
+If anything in the requirements is unclear or you need help with a task, contact your practice instructor.
 
 ---
 
 ## Homework
 
-Read Introduction to C++ Programming, 3rd Edition by Y. Daniel Liang, Chapter 7, 8
+Read Chapters 7 and 8 of Introduction to C++ Programming, 3rd Edition, by Y. Daniel Liang.
 
 Read, try to understand, and rewrite the following code examples from Chapter 8 as they are:
 
@@ -40,18 +38,18 @@ While you can copy and paste the code from the book, it is highly recommended to
 
 ## Expected Repository Structure
 
-Upon completion of all assignments, your repository should look like this:
+Upon completion of all assignments, your repository should have the following solution files. This is an abbreviated view; keep the existing project configuration and grader files as well:
 
 ```
-. (.idea, .gitignore, .clang-format, CMakeLists.txt, Readme.md)
+. (.idea, .vscode, .gitignore, .clang-format, CMakeLists.txt, Readme.md)
 ├── problem01.cpp
 ├── problem02.cpp
 ├── problem03.cpp
 ├── problem04.cpp
-├── problem05.cpp
+└── problem05.cpp
 ```
 
-If the files with assignments are named incorrectly, you will be penalized.
+If your solution files are named incorrectly, you will be penalized.
 
 ---
 
@@ -79,6 +77,6 @@ If the files with assignments are named incorrectly, you will be penalized.
 * `break`: <https://en.cppreference.com/w/cpp/language/break>
 * `functions`: <https://en.cppreference.com/w/cpp/language/functions>
 * `pointers`: <https://en.cppreference.com/w/cpp/language/pointer>
-* `references`: <https://en.cppreference.com/w/cpp/language/reference>>
+* `references`: <https://en.cppreference.com/w/cpp/language/reference>
 * `arrays`: <https://en.cppreference.com/w/cpp/language/array>
-* `struct`: <https://en.cppreference.com/w/c/language/struct>
+* `struct`: <https://en.cppreference.com/w/cpp/language/class>
